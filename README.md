@@ -1,8 +1,8 @@
 # sandbox
 
-A lightweight sandbox for running "OpenCode" (https://opencode.ai) in an isolated environment.
+A set of scripts to install and run agent sandbox with [OpenCode](https://opencode.ai) (server mode) in an isolated container environment.
 
-Uses the official [OpenCode image](https://github.com/anomalyco/opencode/pkgs/container/opencode) image, which based on `alpine` and includes:
+Uses the official [OpenCode image](https://github.com/anomalyco/opencode/pkgs/container/opencode), which based on `alpine` and includes:
 - OpenCode CLI (bun compiled `opencode` binary)
 - C/C++ libs `libgcc` and `libstdc++` (Bun runtime dependencies used by OpenCode)
 - `ripgrep`
@@ -41,7 +41,11 @@ Stops the running container.
 
 ## Run
 
-Creates and starts the container if needed, or starts the existing container. Automatically creates the workspace directory if missing.
+Creates (if missing) and starts the container. 
+
+Automatically creates the `workspace` directory (if missing).
+Mounts host `workspace` directory to container `/workspace` directory.
+Starts OpenCode server on `127.0.0.1`/`localhost` port `4096`.
 
 ```sh
 ./run.sh
