@@ -11,4 +11,4 @@ exec pd run \
     --detach \
     "$CONTAINER_NAME" \
     -- \
-    opencode serve --hostname 127.0.0.1 --port 4096
+    serve --hostname 127.0.0.1 --port 4096
