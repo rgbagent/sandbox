@@ -41,11 +41,11 @@ Stops the running container.
 
 ## Run
 
-Creates (if missing) and starts the container. 
+Creates (if missing) and starts the container in detached mode.
 
 Automatically creates the `workspace` directory (if missing).
 Mounts host `workspace` directory to container `/workspace` directory.
-Starts OpenCode server on `127.0.0.1`/`localhost` port `4096`.
+Starts OpenCode in server mode on `127.0.0.1`/`localhost` port `4096`.
 
 ```sh
 ./run.sh
