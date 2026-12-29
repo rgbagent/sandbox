@@ -50,3 +50,12 @@ Starts OpenCode in server mode on `127.0.0.1`/`localhost` port `4096`.
 ```sh
 ./run.sh
 ```
+
+## Enter
+
+Opens an interactive shell inside the container. 
+Starts the container first if it isn't already running.
+
+```sh
+./enter.sh
+```
