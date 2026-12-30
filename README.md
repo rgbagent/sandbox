@@ -18,7 +18,7 @@ Bootstrap scripts automatically detect the available runtime and delegates to th
 ## TLDR
 
 ```sh
-git clone https://github.com/rgbagent/sandbox.git && ./sandbox/install.sh && OPENCODE_PASSWORD='password' ./sandbox/run.sh
+git clone https://github.com/rgbagent/sandbox.git && TAG=2.7.0 ./sandbox/install.sh && OPENCODE_PASSWORD='password' ./sandbox/run.sh
 ```
 
 ## Install
@@ -26,15 +26,19 @@ git clone https://github.com/rgbagent/sandbox.git && ./sandbox/install.sh && OPE
 Pulls the latest OpenCode image and prepares it for use.
 
 ```sh
-./install.sh
+TAG=2.7.0 ./install.sh
 ```
+
+**Note:** The `latest` image tag still points to OpenCode V1, while current package managers install OpenCode V2. 
+
+Supply version tag with the latest V2 version (currently: `2.7.0`) to install the **REAL** latest version.
 
 ## Cleanup
 
 Removes the cached image while preserving the container.
 
 ```sh
-./cleanup.sh
+TAG=2.7.0 ./cleanup.sh
 ```
 
 ## Stop
@@ -56,7 +60,7 @@ Mounts host `workspace` directory to the container `/workspace` directory.
 Starts OpenCode in server mode which can be accessed at: `127.0.0.1:4096`.
 
 ```sh
-OPENCODE_PASSWORD='password' ./run.sh
+TAG=2.7.0 OPENCODE_PASSWORD='password' ./run.sh
 ```
 
 Supply `OPENCODE_PASSWORD` for custom password.
