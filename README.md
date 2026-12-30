@@ -15,6 +15,12 @@ Bootstrap scripts automatically detect the available runtime and delegates to th
 - podman 
 - proot-distro (`pd`)
 
+## TLDR
+
+```sh
+git clone https://github.com/rgbagent/sandbox.git && ./sandbox/install.sh && OPENCODE_PASSWORD='password' ./sandbox/run.sh
+```
+
 ## Install
 
 Pulls the latest OpenCode image and prepares it for use.
@@ -41,15 +47,23 @@ Stops the running container.
 
 ## Run
 
-Creates (if missing) and starts the container in detached mode.
+Creates the container (if missing) and starts it in the detached mode.
 
-Automatically creates the `workspace` directory (if missing).
-Mounts host `workspace` directory to container `/workspace` directory.
-Starts OpenCode in server mode on `127.0.0.1`/`localhost` port `4096`.
+Automatically creates the host `workspace` directory (from where it's executed if it's missing).
+
+Mounts host `workspace` directory to the container `/workspace` directory.
+
+Starts OpenCode in server mode which can be accessed at: `127.0.0.1:4096`.
 
 ```sh
-./run.sh
+OPENCODE_PASSWORD='password' ./run.sh
 ```
+
+Supply `OPENCODE_PASSWORD` for custom password.
+
+Runtimes:
+- `podman` - supply password once (persists across the runs) or **OpenCode** generate default one and to update it simply supply it again.
+- `pd` - requires password on each run (not persisted) if omitted uses **OpenCode** default password.
 
 ## Enter
 
