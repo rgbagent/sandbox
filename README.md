@@ -18,7 +18,7 @@ Bootstrap scripts automatically detect the available runtime and delegates to th
 ## TLDR
 
 ```sh
-git clone https://github.com/rgbagent/sandbox.git && TAG=2.7.0 ./sandbox/install.sh && OPENCODE_PASSWORD='password' ./sandbox/run.sh
+git clone https://github.com/rgbagent/sandbox.git && TAG=2.7.0 ./sandbox/install.sh && TAG=2.7.0 OPENCODE_PASSWORD='password' ./sandbox/run.sh
 ```
 
 ## Install
